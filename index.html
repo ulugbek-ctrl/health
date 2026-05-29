@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthCare — Sog'liq Kuzatuv</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <span>HealthCare</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item active" data-page="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="pages/health-log.html" class="nav-item" data-page="health-log">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Sog'liq Yozuvlari
+      </a>
+      <a href="pages/medicines.html" class="nav-item" data-page="medicines">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20H4a2 2 0 01-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 011.66.9l.82 1.2a2 2 0 001.66.9H20a2 2 0 012 2v3"/><circle cx="18" cy="18" r="3"/><path d="M20.2 15.8L15.8 20.2"/></svg>
+        Dorilar
+      </a>
+      <a href="pages/vitals.html" class="nav-item" data-page="vitals">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Vital Ko'rsatkichlar
+      </a>
+      <a href="pages/reminders.html" class="nav-item" data-page="reminders">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        Eslatmalar
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar">A</div>
+        <div>
+          <div class="user-name">Aziz</div>
+          <div class="user-sub">Sog'lom yashang!</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1>Dashboard</h1>
+        <p id="current-date">Yuklanmoqda...</p>
+      </div>
+      <div class="topbar-right">
+        <div class="health-score-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Sog'liq: <span id="health-score">85</span>%
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Stats Row -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon red">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l7.78-7.78a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Yurak urishi</div>
+            <div class="stat-value" id="heart-rate">— <span>bpm</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Qon bosimi</div>
+            <div class="stat-value" id="blood-pressure">— <span>mmHg</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5H21c.83 0 1.5.67 1.5 1.5S21.83 16 21 16h-5.5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8H3c-.83 0-1.5.67-1.5 1.5S2.17 11 3 11h5.5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Harorat</div>
+            <div class="stat-value" id="temperature">— <span>°C</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">Uyqu</div>
+            <div class="stat-value" id="sleep-hours">— <span>soat</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart + Quick Add -->
+      <div class="mid-grid">
+        <div class="card chart-card">
+          <div class="card-header">
+            <h3>Haftalik ko'rsatkichlar</h3>
+            <div class="chart-tabs">
+              <button class="tab-btn active" onclick="switchChart('hr')">Yurak</button>
+              <button class="tab-btn" onclick="switchChart('bp')">Qon bosimi</button>
+              <button class="tab-btn" onclick="switchChart('sleep')">Uyqu</button>
+            </div>
+          </div>
+          <canvas id="mainChart" height="160"></canvas>
+        </div>
+
+        <div class="card quick-add-card">
+          <div class="card-header">
+            <h3>Tez kiritish</h3>
+          </div>
+          <div class="quick-form">
+            <div class="form-group">
+              <label>Yurak urishi (bpm)</label>
+              <input type="number" id="input-hr" placeholder="72" min="40" max="200" />
+            </div>
+            <div class="form-group">
+              <label>Qon bosimi (sys/dia)</label>
+              <div class="input-row">
+                <input type="number" id="input-sys" placeholder="120" min="70" max="200" />
+                <span>/</span>
+                <input type="number" id="input-dia" placeholder="80" min="40" max="130" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Harorat (°C)</label>
+              <input type="number" id="input-temp" placeholder="36.6" step="0.1" min="34" max="42" />
+            </div>
+            <div class="form-group">
+              <label>Uyqu (soat)</label>
+              <input type="number" id="input-sleep" placeholder="8" min="1" max="12" />
+            </div>
+            <button class="btn-primary" onclick="saveVitals()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Saqlash
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Records -->
+      <div class="card">
+        <div class="card-header">
+          <h3>So'nggi yozuvlar</h3>
+          <a href="pages/health-log.html" class="link-btn">Barchasini ko'rish →</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="recent-table">
+            <thead>
+              <tr>
+                <th>Sana</th>
+                <th>Yurak (bpm)</th>
+                <th>Qon bosimi</th>
+                <th>Harorat (°C)</th>
+                <th>Uyqu (soat)</th>
+                <th>Holat</th>
+              </tr>
+            </thead>
+            <tbody id="recent-body">
+              <tr><td colspan="6" class="empty-row">Hali ma'lumot kiritilmagan</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/chart-setup.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script>
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString('uz-UZ', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+  </script>
+</body>
+</html>

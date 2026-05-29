@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sog'liq Yozuvlari — HealthCare</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+      <span>HealthCare</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="../index.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+      <a href="health-log.html" class="nav-item active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Sog'liq Yozuvlari</a>
+      <a href="medicines.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20H4a2 2 0 01-2-2V5c0-1.1.9-2 2-2h3.93a2 2 0 011.66.9l.82 1.2a2 2 0 001.66.9H20a2 2 0 012 2v3"/><circle cx="18" cy="18" r="3"/><path d="M20.2 15.8L15.8 20.2"/></svg>Dorilar</a>
+      <a href="vitals.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Vital Ko'rsatkichlar</a>
+      <a href="reminders.html" class="nav-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>Eslatmalar</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card"><div class="avatar">A</div><div><div class="user-name">Aziz</div><div class="user-sub">Sog'lom yashang!</div></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title"><h1>Sog'liq Yozuvlari</h1><p>Barcha ko'rsatkichlaringiz tarixi</p></div>
+      <button class="btn-secondary" onclick="exportCSV()" style="width:auto;padding:8px 16px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        CSV Yuklab olish
+      </button>
+    </header>
+
+    <div class="content">
+      <div class="card">
+        <div class="card-header">
+          <h3>Barcha yozuvlar</h3>
+          <button class="btn-secondary" onclick="clearAll()" style="width:auto;padding:6px 14px;font-size:0.8rem;color:var(--red);border-color:var(--red);">
+            Barchasini o'chirish
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Sana va vaqt</th>
+                <th>Yurak urishi</th>
+                <th>Qon bosimi</th>
+                <th>Harorat</th>
+                <th>Uyqu</th>
+                <th>Holat</th>
+                <th>O'chirish</th>
+              </tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script>
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+
+    function loadLog() {
+      const vitals = Storage.getVitals();
+      const tbody = document.getElementById('log-body');
+      if (vitals.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty-row">Hali ma\'lumot kiritilmagan. Dashboard orqali kiriting.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = vitals.map((v, i) => {
+        const status = Storage.getVitalStatus(v);
+        return `<tr>
+          <td style="color:var(--text3);font-size:0.8rem;">${vitals.length - i}</td>
+          <td>${formatDate(v.date)}</td>
+          <td>${v.hr ? v.hr + ' bpm' : '—'}</td>
+          <td>${v.sys && v.dia ? v.sys + '/' + v.dia + ' mmHg' : '—'}</td>
+          <td>${v.temp ? v.temp + ' °C' : '—'}</td>
+          <td>${v.sleep ? v.sleep + ' soat' : '—'}</td>
+          <td><span class="badge ${status.cls}">${status.label}</span></td>
+          <td>
+            <button class="delete-btn" onclick="deleteRecord(${v.id})" title="O'chirish">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            </button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function deleteRecord(id) {
+      if (!confirm('Bu yozuvni o\'chirasizmi?')) return;
+      Storage.deleteVital(id);
+      loadLog();
+      showToast('Yozuv o\'chirildi', 'success');
+    }
+
+    function clearAll() {
+      if (!confirm('Barcha ma\'lumotlarni o\'chirasizmi? Bu amalni qaytarib bo\'lmaydi!')) return;
+      localStorage.removeItem('healthcare_vitals');
+      loadLog();
+      showToast('Barcha yozuvlar o\'chirildi', 'success');
+    }
+
+    function exportCSV() {
+      const vitals = Storage.getVitals();
+      if (vitals.length === 0) { showToast('Ma\'lumot yo\'q!', 'error'); return; }
+      const header = 'Sana,Yurak urishi,Qon bosimi,Harorat,Uyqu,Holat';
+      const rows = vitals.map(v => {
+        const s = Storage.getVitalStatus(v);
+        return [
+          formatDate(v.date),
+          v.hr || '',
+          v.sys && v.dia ? `${v.sys}/${v.dia}` : '',
+          v.temp || '',
+          v.sleep || '',
+          s.label
+        ].join(',');
+      });
+      const csv = [header, ...rows].join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sogliq-yozuvlari.csv';
+      a.click();
+      showToast('CSV yuklab olindi!', 'success');
+    }
+
+    loadLog();
+  </script>
+</body>
+</html>
